@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riwayat Prediksi - DiabetesAI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/riwayat.css">
+<script src="../js/riwayat.js" defer></script>
+<link rel="stylesheet" href="../css/sidebar-layout.css">
+</head>
+<body>
+<div class="manual-shell">
+<aside class="sidebar" aria-label="Navigasi utama">
+  <a class="brand" href="index.html" aria-label="DiabetesAI beranda">
+    <span class="brand-mark" aria-hidden="true"><img src="../css/brand-heart.svg" alt="" width="52" height="58"></span>
+    <span><strong>DiabetesAI</strong><small>Chatbot Prediksi Diabetes</small></span>
+  </a>
+  <nav class="navigation">
+    <a class="nav-link" href="index.html"><span class="nav-icon" aria-hidden="true">◉</span>Chatbot AI</a>
+    <a class="nav-link" href="prediksi-manual.html"><span class="nav-icon" aria-hidden="true"><svg class="medical-document-icon" viewBox="0 0 32 32" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h10l6 6v16H9a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M19 5v7h6M11 20h3l2-4 2 7 2-3h2"/></svg></span>Prediksi Manual</a>
+    <a class="nav-link active" href="riwayat.html" aria-current="page"><span class="nav-icon" aria-hidden="true">◷</span>Riwayat Prediksi</a>
+    <a class="nav-link" href="informasi.html"><span class="nav-icon" aria-hidden="true">ⓘ</span>Informasi Diabetes</a>
+    <a class="nav-link" href="tentangmodel.html"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:middle"><rect x="5" y="4" width="14" height="11" rx="1.5"/><path d="m5 15-3 4a1 1 0 0 0 .8 1h18.4a1 1 0 0 0 .8-1l-3-4M10 17h4"/></svg></span>Tentang Model</a>
+  </nav>
+  <div class="sidebar-art" aria-hidden="true">
+    <div class="art-wave"></div>
+    <img class="sidebar-robot" src="../css/sidebar-robot.svg" alt="" width="300" height="350">
+  </div>
+  <p class="sidebar-caption">Asisten kesehatan digital Anda</p>
+</aside>
+<div class="manual-content">
+<header class="topbar">
+<div class="heading"><span class="heading-icon" aria-hidden="true">&#9719;</span><div><h1>Riwayat Prediksi</h1><p>Lihat dan kelola riwayat hasil prediksi diabetes yang pernah Anda lakukan.</p></div></div>
+<div class="header-actions"><a href="index.html">&larr; Chatbot AI</a><div class="model-badge">&#10022; Model ML <span>Random Forest + Logistic Regression</span></div></div>
+</header>
+<main class="history-workspace">
+<div class="history-main">
+<section class="stats" aria-label="Ringkasan riwayat">
+<article class="stat"><span class="stat-icon">&#9636;</span><div><h2>Total Prediksi</h2><strong id="total-count">0</strong> <small>kali</small></div></article>
+<article class="stat green"><span class="stat-icon">&#10003;</span><div><h2>Tidak Diabetes</h2><strong id="negative-count">0</strong> <small>kali</small></div></article>
+<article class="stat"><span class="stat-icon">!</span><div><h2>Diabetes</h2><strong id="positive-count">0</strong> <small>kali</small></div></article>
+<article class="stat purple"><span class="stat-icon"><svg class="medical-document-icon" viewBox="0 0 32 32" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h10l6 6v16H9a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M19 5v7h6M11 20h3l2-4 2 7 2-3h2"/></svg></span><div><h2>Prediksi Terakhir</h2><strong id="last-date" class="last-date">Belum ada</strong></div></article>
+</section>
+<section class="card history-card">
+<div class="list-heading"><h2><span class="section-icon">&#9636;</span> Daftar Riwayat Prediksi</h2><div class="filters"><label class="search"><span aria-hidden="true">&#9906;</span><input id="search" type="search" aria-label="Cari berdasarkan tanggal" placeholder="Cari berdasarkan tanggal..."></label><select id="filter" aria-label="Filter hasil prediksi"><option value="all">Semua Hasil</option><option value="negative">Tidak Diabetes</option><option value="positive">Diabetes</option><option value="mixed">Model Berbeda</option><option value="unknown">Data Lama</option></select></div></div>
+<p id="storage-message" role="status" hidden></p>
+<div class="table-scroll"><table><thead><tr><th>No</th><th>Tanggal &amp; Waktu</th><th>Metode Model</th><th>Hasil Prediksi</th><th>Probabilitas</th><th>Aksi</th></tr></thead><tbody id="history-rows"></tbody></table></div>
+<div class="table-footer"><p id="page-info"></p><nav id="pagination" aria-label="Halaman riwayat"></nav></div>
+<p class="history-note">Riwayat tersimpan hanya di browser ini. Persentase adalah probabilitas diabetes (kelas 1). Hasil bukan diagnosis medis.</p>
+</section>
+</div>
+<aside class="card detail-panel" aria-labelledby="detail-title"><h2 id="detail-title"><span class="section-icon"><svg class="medical-document-icon" viewBox="0 0 32 32" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h10l6 6v16H9a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M19 5v7h6M11 20h3l2-4 2 7 2-3h2"/></svg></span> Detail Prediksi</h2><div id="detail-content" aria-live="polite"><p class="empty-detail">Pilih riwayat untuk melihat detail prediksi.</p></div><button id="delete-record" type="button" hidden>Hapus Riwayat Ini</button></aside>
+</main>
+</div></div>
+</body></html>

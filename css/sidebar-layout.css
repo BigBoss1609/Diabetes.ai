@@ -1,0 +1,358 @@
+.medical-document-icon {
+  display: inline-block;
+  width: 1.35em;
+  height: 1.35em;
+  vertical-align: middle;
+}
+.section-icon:has(.medical-document-icon),
+.stat-icon:has(.medical-document-icon) {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffe5f2;
+  color: #ff1682;
+}
+
+.sidebar .brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Readable feature rows shared by the chat and manual prediction pages. */
+.variable-list.variable-list-detailed {
+  gap: 6px;
+  margin: 12px 0 0;
+}
+.variable-list.variable-list-detailed li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 0.95fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: 8px;
+  min-height: 35px;
+  font-size: 11px;
+}
+.variable-list-detailed .variable-icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 28px;
+  border-radius: 9px;
+  color: #ff167c;
+  background: #ffe5f1;
+}
+.variable-list.variable-list-detailed b {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: #181824;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.variable-list-detailed .variable-description {
+  color: #54546c;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* Shared glucose meter artwork for prediction summaries. */
+.info-illustration.glucose-icon,
+.heart-icon.glucose-icon,
+.aside-symbol.glucose-icon {
+  display: block;
+  width: 76px;
+  height: 88px;
+  flex: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.glucose-icon::before,
+.glucose-icon::after {
+  content: none;
+}
+.glucose-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Keep desktop navigation stationary while the content scrolls. */
+@media (min-width: 761px) {
+  html,
+  body {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .app-shell,
+  .manual-shell,
+  .information-shell,
+  .model-shell {
+    height: 100dvh;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+    overflow: hidden;
+  }
+
+  .app-shell > .sidebar,
+  .manual-shell > .sidebar,
+  .information-shell > .sidebar,
+  .model-shell > .sidebar {
+    position: relative;
+    top: auto;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .app-shell > .main-content,
+  .manual-shell > .manual-content,
+  .information-shell > .information-content,
+  .model-shell > .model-content {
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-gutter: stable;
+  }
+}
+
+/* Sidebar appearance follows the Tentang Model page on every screen. */
+.sidebar {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 30px 18px 22px;
+  color: #fff;
+  background: linear-gradient(160deg, #c90d58 0%, #e91c74 57%, #fb4b9b 100%);
+}
+
+.sidebar .brand {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 78px;
+  padding: 0 8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.sidebar .brand-mark {
+  display: grid;
+  width: 52px;
+  height: 58px;
+  place-items: center;
+  color: #fff;
+  font-size: 24px;
+  background: transparent;
+  clip-path: none;
+}
+
+.sidebar .brand strong,
+.sidebar .brand small {
+  display: block;
+}
+
+.sidebar .brand strong {
+  font-size: 21px;
+  letter-spacing: -0.7px;
+}
+
+.sidebar .brand small {
+  margin-top: 3px;
+  font-size: 11px;
+  opacity: 0.92;
+}
+
+.sidebar .navigation {
+  z-index: 1;
+  display: grid;
+  gap: 7px;
+  margin-top: 32px;
+}
+
+.sidebar .nav-link {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 49px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  color: #fff;
+  background: transparent;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+  color: #f21870;
+  background: #fff0f6;
+}
+
+.sidebar .nav-link.active {
+  font-weight: 700;
+}
+
+.sidebar .nav-icon {
+  width: 22px;
+  font-size: 20px;
+  text-align: center;
+}
+
+.sidebar .sidebar-art {
+  position: relative;
+  min-height: 240px;
+  margin-top: auto;
+}
+
+.sidebar .sidebar-robot {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 50%;
+  width: 100%;
+  height: 240px;
+  object-fit: contain;
+  object-position: center bottom;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 8px 10px #a20d4e22);
+}
+
+.sidebar .art-wave {
+  position: absolute;
+  right: -60px;
+  bottom: -34px;
+  left: -52px;
+  height: 110px;
+  border-radius: 50% 50% 0 0;
+  background: #ffacd0;
+  transform: rotate(-7deg);
+}
+
+.sidebar .art-spark {
+  position: absolute;
+  color: #fff;
+  font-size: 38px;
+  font-weight: 700;
+}
+
+.sidebar .spark-one {
+  right: 43px;
+  bottom: 167px;
+}
+
+.sidebar .spark-two {
+  right: 6px;
+  bottom: 133px;
+}
+
+.sidebar .sidebar-caption {
+  z-index: 1;
+  margin: 0;
+  color: #ffe6f0;
+  font-size: 11px;
+  text-align: center;
+}
+
+
+.sidebar {
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+  line-height: normal;
+}
+.sidebar .brand-mark,
+.sidebar .nav-icon {
+  flex: none;
+}
+.sidebar .nav-link {
+  font-family: inherit;
+  line-height: normal;
+}
+.sidebar .nav-icon svg {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: middle;
+  fill: none;
+}
+.sidebar .nav-icon .medical-document-icon {
+  width: 1.35em;
+  height: 1.35em;
+}
+.app-shell,
+.manual-shell,
+.information-shell,
+.model-shell {
+  grid-template-columns: 260px minmax(0, 1fr);
+  max-width: none;
+  margin: 0;
+}
+@media (max-width: 1250px) {
+  .app-shell,
+  .manual-shell,
+  .information-shell,
+  .model-shell {
+    grid-template-columns: 230px minmax(0, 1fr);
+  }
+}
+@media (max-width: 1150px) {
+  .sidebar {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .app-shell,
+  .manual-shell,
+  .information-shell,
+  .model-shell {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: relative;
+    height: auto;
+    min-height: 0;
+    padding: 12px;
+  }
+  .sidebar .brand {
+    min-height: 54px;
+  }
+  .sidebar .brand-mark {
+    width: 38px;
+    height: 44px;
+  }
+  .sidebar .navigation {
+    display: flex;
+    overflow-x: auto;
+    gap: 6px;
+    margin: 12px 0 0;
+    padding: 0 0 3px;
+  }
+  .sidebar .nav-link {
+    min-height: 42px;
+    flex: none;
+    padding: 0 12px;
+    font-size: 12px;
+    font-weight: 600;
+    gap: 7px;
+  }
+  .sidebar .sidebar-art,
+  .sidebar .sidebar-caption {
+    display: none;
+  }
+}

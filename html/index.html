@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Chatbot edukasi dan demo prediksi risiko diabetes berbasis machine learning."
+    />
+    <title>DiabetesAI — Chatbot Prediksi Diabetes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/sidebar-layout.css">
+</head>
+  <body>
+    <script src="../js/loading.js"></script>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navigasi utama">
+        <a class="brand" href="index.html" aria-label="DiabetesAI beranda">
+          <span class="brand-mark" aria-hidden="true"><img src="../css/brand-heart.svg" alt="" width="52" height="58"></span>
+          <span>
+            <strong>DiabetesAI</strong>
+            <small>Chatbot Prediksi Diabetes</small>
+          </span>
+        </a>
+
+        <nav class="navigation">
+          <button class="nav-link active" type="button" data-action="chat">
+            <span class="nav-icon" aria-hidden="true">◉</span>
+            Chatbot AI
+          </button>
+          <button class="nav-link" type="button" data-action="prediction">
+            <span class="nav-icon" aria-hidden="true"><svg class="medical-document-icon" viewBox="0 0 32 32" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h10l6 6v16H9a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M19 5v7h6M11 20h3l2-4 2 7 2-3h2"/></svg></span>
+            Prediksi Manual
+          </button>
+          <button class="nav-link" type="button" data-action="history">
+            <span class="nav-icon" aria-hidden="true">◷</span>
+            Riwayat Prediksi
+          </button>
+          <button class="nav-link" type="button" data-action="information">
+            <span class="nav-icon" aria-hidden="true">ⓘ</span>
+            Informasi Diabetes
+          </button>
+          <button class="nav-link" type="button" data-action="model">
+            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:middle"><rect x="5" y="4" width="14" height="11" rx="1.5"/><path d="m5 15-3 4a1 1 0 0 0 .8 1h18.4a1 1 0 0 0 .8-1l-3-4M10 17h4"/></svg></span>
+            Tentang Model
+          </button>
+        </nav>
+
+        <div class="sidebar-art" aria-hidden="true">
+    <div class="art-wave"></div>
+    <img class="sidebar-robot" src="../css/sidebar-robot.svg" alt="" width="300" height="350">
+  </div>
+        <p class="sidebar-caption">Asisten kesehatan digital Anda</p>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="heading">
+            <div class="avatar avatar-large" aria-hidden="true"></div>
+            <div>
+              <h1>Chatbot Prediksi Diabetes</h1>
+              <p>Tanya seputar diabetes atau pelajari hasil prediksi model.</p>
+            </div>
+          </div>
+          <div class="model-badge">
+            <span class="badge-star" aria-hidden="true">✦</span>
+            Model ML
+            <span class="model-names">Random Forest + Logistic Regression</span>
+          </div>
+        </header>
+
+        <div class="workspace">
+          <section class="chat-card" aria-label="Percakapan chatbot">
+            <div class="messages" id="messages" aria-live="polite">
+              <article class="message-row bot-row">
+                <div class="avatar" aria-hidden="true"></div>
+                <div>
+                  <div class="bubble bot-bubble">
+                    <strong>Halo! 👋</strong><br />
+                    Saya DiabetesAI, asisten edukasi diabetes. Anda dapat bertanya
+                    tentang diabetes atau mencoba demo prediksi menggunakan data
+                    kesehatan yang tersedia.<br />
+                    <strong>Perlu diingat:</strong> hasil model bukan diagnosis
+                    medis.
+                  </div>
+                  <time class="message-time">Baru saja</time>
+                </div>
+              </article>
+              <div class="quick-actions" aria-label="Pertanyaan cepat">
+                <button class="quick-button primary" type="button" data-prompt="prediction">
+                  <span aria-hidden="true">⌁</span> Prediksi Risiko
+                </button>
+              </div>
+
+              <div class="prediction-intro">
+                <article class="message-row bot-row">
+                  <div class="avatar" aria-hidden="true"></div>
+                  <div class="bubble bot-bubble">
+                    Model yang Anda berikan menggunakan 10 variabel survei
+                    kesehatan CDC. Isi data berikut dengan kode kategori yang
+                    sesuai; masukkan nilai BMI biasa, misalnya 22,04 (bukan dikali 100).
+                  </div>
+                </article>
+
+                <form class="prediction-form" id="prediction-form">
+                  <div class="form-heading">
+                    <span aria-hidden="true"><svg class="medical-document-icon" viewBox="0 0 32 32" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h10l6 6v16H9a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M19 5v7h6M11 20h3l2-4 2 7 2-3h2"/></svg></span>
+                    <strong>Form Prediksi Demo</strong>
+                  </div>
+                  <div class="form-grid">
+                    <label>
+                      Jenis kelamin <small>(Gender)</small>
+                      <select name="SEX" required>
+                        <option value="1">Laki-laki</option>
+                        <option value="2">Perempuan</option>
+                      </select>
+                    </label>
+                    <label>
+                        Usia <small>(Age)</small>
+                      <select name="_AGEG5YR" required>
+                        <option value="1">18–24 tahun</option>
+                        <option value="2">25–29 tahun</option>
+                        <option value="3">30–34 tahun</option>
+                        <option value="4">35–39 tahun</option>
+                        <option value="5">40–44 tahun</option>
+                        <option value="6">45–49 tahun</option>
+                        <option value="7">50–54 tahun</option>
+                        <option value="8">55–59 tahun</option>
+                        <option value="9">60–64 tahun</option>
+                        <option value="10">65–69 tahun</option>
+                        <option value="11">70–74 tahun</option>
+                        <option value="12">75–79 tahun</option>
+                        <option value="13">80 tahun atau lebih</option>
+                      </select>
+                    </label>
+                    <label>
+                      Pendidikan <small>(EDUCA)</small>
+                      <select name="EDUCA" required>
+                        <option value="1">Tidak sekolah/taman kanak-kanak</option>
+                        <option value="2">Kelas 1–8</option>
+                        <option value="3">Kelas 9–11</option>
+                        <option value="4">Lulus SMA/GED</option>
+                        <option value="5">Kuliah 1–3 tahun</option>
+                        <option value="6">Kuliah 4 tahun atau lebih</option>
+                      </select>
+                    </label>
+                    <label>
+                      Pendapatan <small>(INCOME)</small>
+                      <select name="INCOME2" required>
+                        <option value="1">Di bawah $10.000</option>
+                        <option value="2">$10.000–$14.999</option>
+                        <option value="3">$15.000–$19.999</option>
+                        <option value="4">$20.000–$24.999</option>
+                        <option value="5">$25.000–$34.999</option>
+                        <option value="6">$35.000–$49.999</option>
+                        <option value="7">$50.000–$74.999</option>
+                        <option value="8">$75.000 atau lebih</option>
+                      </select>
+                    </label>
+                    <label>
+                      Kesehatan umum <small>(GENHLTH)</small>
+                      <select name="GENHLTH" required>
+                        <option value="1">Sangat baik</option>
+                        <option value="2">Baik</option>
+                        <option value="3">Cukup baik</option>
+                        <option value="4">Kurang baik</option>
+                        <option value="5">Buruk</option>
+                      </select>
+                    </label>
+                    <label>
+                      Tekanan darah tinggi <small>(BPHIGH4)</small>
+                      <select name="BPHIGH4" required>
+                        <option value="1">Ya</option>
+                        <option value="2">Tidak</option>
+                        <option value="3">Borderline</option>
+                        <option value="4">Hanya saat hamil</option>
+                      </select>
+                    </label>
+                    <label>
+                      BMI (kg/m²) <small>(_BMI5; contoh: 60 ÷ 1,65² ≈ 22,04)</small>
+                      <input
+                        name="_BMI5"
+                        type="number"
+                        min="10"
+                        max="100"
+                        step="0.01"
+                        value="22.04"
+                        required
+                      />
+                    </label>
+                    <label>
+                      Pernah merokok <small>(SMOKE100)</small>
+                      <select name="SMOKE100" required>
+                        <option value="1">Ya</option>
+                        <option value="2">Tidak</option>
+                      </select>
+                    </label>
+                    <label>
+                      Aktivitas fisik <small>(EXERANY2)</small>
+                      <select name="EXERANY2" required>
+                        <option value="1">Ya</option>
+                        <option value="2">Tidak</option>
+                      </select>
+                    </label>
+                    <label>
+                      Status pemeriksaan kolesterol
+                      <small>(CHOL_STATUS)</small>
+                      <select name="CHOL_STATUS" required>
+                        <option value="no_high_cholesterol">
+                          Tidak memiliki kolesterol tinggi
+                        </option>
+                        <option value="high_cholesterol">Kolesterol tinggi</option>
+                        <option value="never_screened">Belum pernah diperiksa</option>
+                        <option value="refused_cholesterol">
+                          Menolak menjawab status
+                        </option>
+                        <option value="refused_screening">
+                          Menolak pemeriksaan
+                        </option>
+                        <option value="unknown_cholesterol">Status tidak diketahui</option>
+                        <option value="unknown_screening">
+                          Riwayat pemeriksaan tidak diketahui
+                        </option>
+                      </select>
+                    </label>
+                  </div>
+                  <button class="submit-button" type="submit">
+                    <span aria-hidden="true">➤</span> Prediksi Sekarang
+                  </button>
+                  <p class="form-note">
+                    Data hanya diproses oleh backend lokal ini. Bukan alat diagnosis.
+                  </p>
+                </form>
+              </div>
+            </div>
+
+            <form class="composer" id="chat-form">
+              <button
+                class="attach-button"
+                type="button"
+                aria-label="Arahkan ke form prediksi"
+                data-action="prediction"
+              >
+                ＋
+              </button>
+              <label class="sr-only" for="chat-input">Ketik pesan</label>
+              <input
+                id="chat-input"
+                name="message"
+                type="text"
+                placeholder="Ketik pesan atau pertanyaan..."
+                autocomplete="off"
+              />
+              <button class="send-button" type="submit" aria-label="Kirim pesan">
+                ➤
+              </button>
+            </form>
+          </section>
+
+          <aside class="info-panel" aria-label="Informasi model">
+            <section class="info-card intro-card">
+              <div class="info-illustration glucose-icon" aria-hidden="true"><img src="../css/glucose-meter.svg" alt="" width="76" height="88"></div>
+              <div>
+                <h2>Prediksi Diabetes</h2>
+                <p>
+                  Demo klasifikasi risiko berdasarkan variabel survei kesehatan
+                  yang digunakan saat model dilatih.
+                </p>
+              </div>
+            </section>
+
+            <section class="info-card variables-card">
+              <h2><span aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:middle"><rect x="5" y="4" width="14" height="11" rx="1.5"/><path d="m5 15-3 4a1 1 0 0 0 .8 1h18.4a1 1 0 0 0 .8-1l-3-4M10 17h4"/></svg></span> Variabel yang Digunakan</h2>
+              <ul class="variable-list variable-list-detailed">
+<li title="SEX"><span class="variable-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M6 21v-4a6 6 0 0 1 12 0v4Z"/></svg></span><b>Jenis kelamin</b><span class="variable-description">Kategori jenis kelamin</span></li>
+<li title="_AGEG5YR"><span class="variable-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4m8-4v4M4 11h16m-11 4h1m4 0h1"/></svg></span><b>Usia</b><span class="variable-description">Kelompok usia (tahun)</span></li>
+<li title="EDUCA"><span class="variable-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5ZM6 10v7q6 5 12 0v-7m4-2v9"/></svg></span><b>Pendidikan</b><span class="variable-description">Tingkat pendidikan</span></li>
+<li title="INCOME2"><span class="variable-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="12" cy="12" r="3"/><path d="M6 12h1m10 0h1"/></svg></span><b>Pendapatan</b><span class="variable-description">Kelompok pendapatan</span></li>
+<li title="GENHLTH"><span class="variable-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5a5 5 0 0 0-8 1 5 5 0 0 0-8-1c-5 5 2 11 8 15 6-4 13-10 8-15Z"/><path d="M5 12h4l2-4 3 8 2-4h3"/></svg></span><b>Kesehatan umum</b><span class="variable-description">Kondisi kesehatan umum</span></li>
+<li title="BPHIGH4"><span class="variable-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><b>Tekanan darah</b><span class="variable-description">Riwayat tekanan darah tinggi</span></li>
+<li title="_BMI5"><span class="variable-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="4"/><path d="M8 7a6 6 0 0 1 8 0l-4 5Z"/></svg></span><b>BMI</b><span class="variable-description">Indeks massa tubuh (kg/m²)</span></li>
+<li title="SMOKE100"><span class="variable-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h16v5H3Zm12 0v5m6-5v5M8 10c-5-5 5-4 1-9m5 9c-4-4 5-4 2-8"/></svg></span><b>Merokok</b><span class="variable-description">Riwayat merokok</span></li>
+<li title="EXERANY2"><span class="variable-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="4" r="2"/><path d="m11 9 3-2 3 4 4 1M4 12l4-4 3 1-2 6-5 6m5-6 6 1 1 5"/></svg></span><b>Aktivitas fisik</b><span class="variable-description">Aktivitas olahraga</span></li>
+<li title="CHOL_STATUS"><span class="variable-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3C10 7 5 11 5 15a7 7 0 0 0 14 0c0-4-5-8-7-12Z"/><path d="M9 16q0 3 3 3"/></svg></span><b>Kolesterol</b><span class="variable-description">Status pemeriksaan kolesterol</span></li>
+</ul>
+            </section>
+
+            <section class="info-card model-card">
+              <h2><span aria-hidden="true">ⓘ</span> Tentang Model</h2>
+              <p>
+                Menggunakan pipeline Random Forest dan Logistic Regression yang
+                Anda berikan. Prediksi hanya untuk demonstrasi edukasi, bukan
+                diagnosis atau saran medis.
+              </p>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+    <script src="../js/app.js" defer></script>
+  </body>
+</html>

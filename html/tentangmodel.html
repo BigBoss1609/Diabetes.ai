@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tentang Model &mdash; DiabetesAI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tentangmodel.css">
+<script src="../js/tentangmodel.js" defer></script>
+<link rel="stylesheet" href="../css/sidebar-layout.css">
+</head><body><div class="model-shell"><aside class="sidebar" aria-label="Navigasi utama">
+  <a class="brand" href="index.html" aria-label="DiabetesAI beranda">
+    <span class="brand-mark" aria-hidden="true"><img src="../css/brand-heart.svg" alt="" width="52" height="58"></span>
+    <span><strong>DiabetesAI</strong><small>Chatbot Prediksi Diabetes</small></span>
+  </a>
+  <nav class="navigation">
+    <a class="nav-link" href="index.html"><span class="nav-icon" aria-hidden="true">◉</span>Chatbot AI</a>
+    <a class="nav-link" href="prediksi-manual.html"><span class="nav-icon" aria-hidden="true"><svg class="medical-document-icon" viewBox="0 0 32 32" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h10l6 6v16H9a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M19 5v7h6M11 20h3l2-4 2 7 2-3h2"/></svg></span>Prediksi Manual</a>
+    <a class="nav-link" href="riwayat.html"><span class="nav-icon" aria-hidden="true">◷</span>Riwayat Prediksi</a>
+    <a class="nav-link" href="informasi.html"><span class="nav-icon" aria-hidden="true">ⓘ</span>Informasi Diabetes</a>
+    <a class="nav-link active" href="tentangmodel.html" aria-current="page"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:middle"><rect x="5" y="4" width="14" height="11" rx="1.5"/><path d="m5 15-3 4a1 1 0 0 0 .8 1h18.4a1 1 0 0 0 .8-1l-3-4M10 17h4"/></svg></span>Tentang Model</a>
+  </nav>
+  <div class="sidebar-art" aria-hidden="true">
+    <div class="art-wave"></div>
+    <img class="sidebar-robot" src="../css/sidebar-robot.svg" alt="" width="300" height="350">
+  </div>
+  <p class="sidebar-caption">Asisten kesehatan digital Anda</p>
+</aside>
+<div class="model-content">
+<header class="model-topbar"><div class="model-heading"><span class="title-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:middle"><rect x="5" y="4" width="14" height="11" rx="1.5"/><path d="m5 15-3 4a1 1 0 0 0 .8 1h18.4a1 1 0 0 0 .8-1l-3-4M10 17h4"/></svg></span><div><h1>Tentang Model</h1><p>Kenali model Machine Learning di balik prediksi DiabetesAI.</p></div></div><span class="model-pill">&#10022; Model ML <b>Random Forest + Logistic Regression</b></span></header>
+<main class="model-layout"><div class="main-column">
+<section class="model-hero"><div><span class="eyebrow">&#10022; Teknologi Prediksi Diabetes</span><h2>Kenali Teknologi<br>di Balik Prediksi</h2><p>Dua model, satu tujuan: membantu Anda memahami hasil klasifikasi berdasarkan data kesehatan yang dimasukkan.</p><a href="prediksi-manual.html" class="primary-link">Coba Prediksi Manual <span aria-hidden="true">&#8594;</span></a></div><img src="../css/sidebar-robot.svg" alt="" width="190" height="220"></section>
+<section class="summary-grid" aria-label="Ringkasan model"><div><strong id="model-count">&mdash;</strong><span>Model klasifikasi</span></div><div><strong id="feature-count">&mdash;</strong><span>Variabel masukan</span></div><div><strong id="class-count">&mdash;</strong><span>Kelas keluaran</span></div></section>
+<div id="load-status" class="load-status" role="status">Memuat informasi model...</div><button id="retry" type="button" hidden>Coba lagi</button>
+<section class="model-cards" id="model-cards" aria-label="Model yang digunakan" aria-busy="true"></section>
+<section class="model-card"><h2>Alur Prediksi</h2><ol class="flow"><li><b>01</b><strong>Data kesehatan</strong><span>Isi variabel pada form prediksi manual.</span></li><li><b>02</b><strong>Pengolahan data</strong><span>Pipeline menyiapkan data sesuai model.</span></li><li><b>03</b><strong>Klasifikasi model</strong><span>Kedua model menghitung hasil secara terpisah.</span></li><li><b>04</b><strong>Hasil prediksi</strong><span>Lihat kelas keluaran dan probabilitas kelas 1.</span></li></ol></section>
+<section class="model-card"><h2>Variabel yang Digunakan</h2><p>Daftar fitur dibaca langsung dari pipeline model.</p><div id="feature-list" class="feature-list"></div></section>
+</div><aside class="model-aside"><section class="aside-intro"><span class="aside-symbol glucose-icon" aria-hidden="true"><img src="../css/glucose-meter.svg" alt="" width="76" height="88"></span><h2>Model Prediksi Diabetes</h2><p>Klasifikasi berdasarkan variabel survei kesehatan yang digunakan oleh model tersimpan.</p></section>
+<section class="model-card"><h2>Jelajahi Model</h2><nav class="topic-links" aria-label="Bagian tentang model"><a href="#model-cards">Model yang digunakan <span>&#8594;</span></a><a href="#preprocessing">Pengolahan data <span>&#8594;</span></a><a href="#feature-list">Variabel masukan <span>&#8594;</span></a><a href="prediksi-manual.html">Coba prediksi <span>&#8594;</span></a></nav></section>
+<section class="model-card" id="preprocessing"><h2>Pengolahan Data</h2><div id="preprocessing-content"><p>Menunggu informasi pipeline?</p></div></section>
+<section class="important-note"><h2>&#9432; Catatan Penting</h2><p>Hasil model merupakan bantuan informasi dan bukan diagnosis medis.</p><p>Kode kelas 0/1 mengikuti model. Definisi label target perlu dicocokkan dengan dokumentasi pelatihan.</p><p>Akurasi, presisi, recall, dan AUC belum ditampilkan karena hasil evaluasi tidak tersedia dalam metadata yang dibaca.</p></section>
+</aside></main><footer class="model-footer">DiabetesAI &middot; Informasi model dari pipeline yang dimuat oleh server</footer></div></div></body></html>
